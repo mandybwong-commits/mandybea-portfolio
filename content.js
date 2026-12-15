@@ -44,6 +44,22 @@ window.PORTFOLIO = {
       ]
     },
     {
+      "id": "copy-of-redbull-x-apple",
+      "title": "Apple Music Rebrand",
+      "sub": "",
+      "heading": "Apple Music\nRebrand",
+      "description": "Go behind the scenes of Made by Sound. A story of music, collaboration and craft with Fred again..\n\nEditors: Sean O’Brien, Hannah Otos",
+      "role": "Editor, Sound Design, Music Editor",
+      "sections": [],
+      "cover": "assets/50a3c85662b249af.avif",
+      "gallery": [
+        {
+          "type": "image",
+          "src": "assets/50a3c85662b249af.avif"
+        }
+      ]
+    },
+    {
       "id": "vison-pro-spatial",
       "title": "Apple Vision Pro - Spatial Gallery",
       "sub": "Shot on iPhone",
@@ -86,22 +102,6 @@ window.PORTFOLIO = {
         {
           "type": "image",
           "src": "assets/92ad2b320fde8180.avif"
-        }
-      ]
-    },
-    {
-      "id": "copy-of-redbull-x-apple",
-      "title": "Apple Music Rebrand",
-      "sub": "",
-      "heading": "Apple Music\nRebrand",
-      "description": "Go behind the scenes of Made by Sound. A story of music, collaboration and craft with Fred again..\n\nEditors: Sean O’Brien, Hannah Otos",
-      "role": "Editor, Sound Design, Music Editor",
-      "sections": [],
-      "cover": "assets/50a3c85662b249af.avif",
-      "gallery": [
-        {
-          "type": "image",
-          "src": "assets/50a3c85662b249af.avif"
         }
       ]
     },
@@ -214,6 +214,26 @@ window.PORTFOLIO = {
       ]
     },
     {
+      "id": "apple",
+      "title": "Everyday Experiments",
+      "sub": "",
+      "heading": "EVERYDAY\nEXPERIMENTS",
+      "description": "Media Arts Lab partnered with the team at Incite Co to demonstrate how cinematic Hollywood scenes can be shot with the iPhone 13 alongside everyday equipment and setups.",
+      "role": "Editor, Sound Design",
+      "sections": [],
+      "cover": "assets/0fda45cbada8f800.avif",
+      "gallery": [
+        {
+          "type": "video",
+          "src": "https://video.wixstatic.com/video/50e17d_fed684c291ef442bad45acc33430cdb2/480p/mp4/file.mp4"
+        },
+        {
+          "type": "image",
+          "src": "assets/7cd835206a5e76ec.avif"
+        }
+      ]
+    },
+    {
       "id": "mercedes-gl-40",
       "title": "Mercedes GLE 45",
       "sub": "",
@@ -265,26 +285,6 @@ window.PORTFOLIO = {
         {
           "type": "image",
           "src": "assets/1141eb542b904b35.avif"
-        }
-      ]
-    },
-    {
-      "id": "apple",
-      "title": "Everyday Experiments",
-      "sub": "",
-      "heading": "EVERYDAY\nEXPERIMENTS",
-      "description": "Media Arts Lab partnered with the team at Incite Co to demonstrate how cinematic Hollywood scenes can be shot with the iPhone 13 alongside everyday equipment and setups.",
-      "role": "Editor, Sound Design",
-      "sections": [],
-      "cover": "assets/0fda45cbada8f800.avif",
-      "gallery": [
-        {
-          "type": "video",
-          "src": "https://video.wixstatic.com/video/50e17d_fed684c291ef442bad45acc33430cdb2/480p/mp4/file.mp4"
-        },
-        {
-          "type": "image",
-          "src": "assets/7cd835206a5e76ec.avif"
         }
       ]
     },
