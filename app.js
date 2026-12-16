@@ -2,6 +2,20 @@ const projects = window.PORTFOLIO.projects;
 const app = document.querySelector('#app');
 const element = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 const param = new URLSearchParams(location.search).get('page');
+function vimeoPlayerUrl(src) {
+  try {
+    const url = new URL(src);
+    if (!['vimeo.com', 'www.vimeo.com', 'player.vimeo.com'].includes(url.hostname) || url.protocol !== 'https:') return null;
+    const parts = url.pathname.split('/').filter(Boolean);
+    const videoPart = parts.lastIndexOf('video');
+    const index = videoPart >= 0 && /^\d+$/.test(parts[videoPart + 1] || '') ? videoPart + 1 : parts.findIndex(part => /^\d+$/.test(part));
+    if (index < 0) return null;
+    const player = new URL(`https://player.vimeo.com/video/${parts[index]}`);
+    const hash = url.searchParams.get('h') || (/^[a-zA-Z0-9]+$/.test(parts[index + 1] || '') ? parts[index + 1] : '');
+    if (hash) player.searchParams.set('h', hash);
+    return player.href;
+  } catch { return null; }
+}
 
 if (param === 'about') {
   document.title = 'About — Mandy Wong';
@@ -21,8 +35,14 @@ if (param === 'about') {
   if (p.sections?.length) { const details = element('div', 'intro'); for (const [title, copy] of p.sections) { const group = element('section'); group.append(element('h2', '', title)); if (copy) group.append(element('p', '', copy)); details.append(group); } section.append(details); }
   const gallery = element('div', 'gallery');
   for (const [i, item] of (p.gallery || []).entries()) {
-    if (item.type === 'video') { const video = element('video', i === 0 ? 'wide' : ''); video.controls = true; video.playsInline = true; video.preload = 'metadata'; if (item.poster) video.poster = item.poster; video.src = item.src; gallery.append(video); }
-    else if (item.type === 'image') { const img = element('img', i === 0 ? 'wide' : ''); img.src = item.src; img.alt = item.alt || ''; img.loading = 'lazy'; gallery.append(img); }
+    const size = ['full', 'half', 'third'].includes(item.size) ? item.size : i === 0 ? 'full' : 'half';
+    const cls = `media-${size}`;
+    if (item.type === 'video') {
+      const vimeo = vimeoPlayerUrl(item.src);
+      if (vimeo) { const frame = element('iframe', cls); frame.src = vimeo; frame.title = item.label || `${p.title} video ${i + 1}`; frame.loading = 'lazy'; frame.allow = 'autoplay; fullscreen; picture-in-picture'; frame.allowFullscreen = true; gallery.append(frame); }
+      else { const video = element('video', cls); video.controls = true; video.playsInline = true; video.preload = 'metadata'; if (item.poster) video.poster = item.poster; video.src = item.src; gallery.append(video); }
+    }
+    else if (item.type === 'image') { const img = element('img', cls); img.src = item.src; img.alt = item.alt || ''; img.loading = 'lazy'; gallery.append(img); }
   }
   section.append(gallery); const back = element('a', 'back', 'Back to work'); back.href = './'; section.append(back); app.append(section);
 } else {
