@@ -11,13 +11,18 @@ function applyBlock(node, options = {}, defaults = {}) {
     node.style.marginLeft = options.position === 'left' ? '0' : 'auto';
     node.style.marginRight = options.position === 'right' ? '0' : 'auto';
   }
+  if (bounded(options.offsetX, 0, 100)) { const width = bounded(options.widthPercent, 20, 100) ? options.widthPercent : 100; node.style.marginLeft = `${(100 - width) * options.offsetX / 100}%`; node.style.marginRight = '0'; }
+  if (bounded(options.offsetY, -150, 200)) { const base = node.classList.contains('role') ? '25px' : node.tagName === 'H2' ? '2em' : '0px'; node.style.marginTop = `calc(${base} + ${options.offsetY}px)`; }
   if (bounded(options.spacing, 0, 200)) node.style.marginBottom = `${options.spacing}px`;
 }
-function appendPositioned(container, node, options = {}) {
+function appendPositioned(container, node, options = {}, kind = 'media') {
   let target = node;
-  if (['left', 'center', 'right'].includes(options.position)) {
-    target = element('div', 'position-row'); target.style.justifyContent = ({left:'flex-start', center:'center', right:'flex-end'})[options.position]; target.append(node);
+  if (bounded(options.offsetX, 0, 100) || ['left', 'center', 'right'].includes(options.position)) {
+    target = element('div', 'position-row');
+    if (bounded(options.offsetX, 0, 100)) { const width = bounded(options.widthPercent, 20, 100) ? options.widthPercent : kind === 'card' ? 50 : ({full:100,half:50,third:100/3}[options.size] || 50); const fraction = options.offsetX / 100; node.style.marginLeft = kind === 'card' ? `${(100 - width + 4 * (1 - width / 100)) * fraction}%` : `calc(${(100 - width) * fraction}% + ${20 * (1 - width / 100) * fraction}px)`; }
+    else target.style.justifyContent = ({left:'flex-start', center:'center', right:'flex-end'})[options.position]; target.append(node);
   }
+  if (bounded(options.offsetY, -150, 200)) target.style.marginTop = `${options.offsetY}px`;
   if (bounded(options.spacing, 0, 200)) target.style.marginBottom = `${options.spacing}px`;
   container.append(target);
 }
@@ -69,6 +74,6 @@ if (param === 'about') {
   section.append(gallery); const back = element('a', 'back', 'Back to work'); back.href = './'; section.append(back); app.append(section);
 } else {
   const grid = element('div', 'grid');
-  for (const p of projects) { const home = p.homeLayout || {}, card = home.card || {}; const a = element('a', 'card'); a.href = `?page=${encodeURIComponent(p.id)}`; if (bounded(card.widthPercent, 20, 100)) a.style.width = `calc(${card.widthPercent}% - ${4 * (1 - card.widthPercent / 100)}%)`; const img = element('img'); img.src = p.cover; img.alt = ''; img.loading = 'lazy'; applyBlock(img, home.image); const title = element('span', 'card-title', p.title); applyBlock(title, home.title); a.append(img, title); if (p.sub) { const sub = element('small', '', p.sub); applyBlock(sub, home.subtitle); a.append(sub); } appendPositioned(grid, a, card); }
+  for (const p of projects) { const home = p.homeLayout || {}, card = home.card || {}; const a = element('a', 'card'); a.href = `?page=${encodeURIComponent(p.id)}`; if (bounded(card.widthPercent, 20, 100)) a.style.width = `calc(${card.widthPercent}% - ${4 * (1 - card.widthPercent / 100)}%)`; const img = element('img'); img.src = p.cover; img.alt = ''; img.loading = 'lazy'; applyBlock(img, home.image); const title = element('span', 'card-title', p.title); applyBlock(title, home.title); a.append(img, title); if (p.sub) { const sub = element('small', '', p.sub); applyBlock(sub, home.subtitle); a.append(sub); } appendPositioned(grid, a, card, 'card'); }
   app.append(grid);
 }

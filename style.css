@@ -54,6 +54,7 @@ footer { padding: 40px 6%; border-top: 1px solid #bcbeb9; display: flex; justify
   main { padding-top: 50px; }
   .grid { row-gap: 45px; }
   .grid .card, .gallery > *, .gallery .position-row > * { width: 100% !important; }
+  .grid .position-row > .card, .gallery .position-row > * { margin-left: 0 !important; margin-right: 0 !important; }
   .project h1 { margin-bottom: 35px; }
   footer { gap: 1rem; }
 }
