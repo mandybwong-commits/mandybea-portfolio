@@ -12,36 +12,59 @@ window.PORTFOLIO = {
       "gallery": [
         {
           "type": "video",
-          "src": "https://video.wixstatic.com/video/50e17d_4313204db6fd41e89459aefb095c91cf/720p/mp4/file.mp4",
-          "poster": "assets/769bfb920bcfc1d8.avif"
+          "src": "https://vimeo.com/manage/videos/1194472314",
+          "poster": "assets/769bfb920bcfc1d8.avif",
+          "size": "full",
+          "widthPercent": 48,
+          "offsetX": 45,
+          "offsetY": 5
         },
         {
           "type": "video",
-          "src": "https://video.wixstatic.com/video/50e17d_3e70dd99f98a4893a9413d9b6a74807e/720p/mp4/file.mp4",
-          "poster": "assets/5607227ef7e9ab71.avif"
+          "src": "https://vimeo.com/manage/videos/1255933805/b7c8e8c52b",
+          "poster": "assets/5607227ef7e9ab71.avif",
+          "size": "half"
         },
         {
           "type": "video",
-          "src": "https://video.wixstatic.com/video/50e17d_8159b1a4ee2248e19c4b0c701b43bb10/720p/mp4/file.mp4",
-          "poster": "assets/b1fbae4046cded67.avif"
+          "src": "https://vimeo.com/manage/videos/1255933806/8d613d7282",
+          "poster": "assets/b1fbae4046cded67.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/769bfb920bcfc1d8.avif"
+          "src": "assets/769bfb920bcfc1d8.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/77f559ec76f29793.avif"
+          "src": "assets/77f559ec76f29793.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/5607227ef7e9ab71.avif"
+          "src": "assets/5607227ef7e9ab71.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/b1fbae4046cded67.avif"
+          "src": "assets/b1fbae4046cded67.avif",
+          "size": "half"
         }
-      ]
+      ],
+      "homeLayout": {
+        "card": {},
+        "image": {},
+        "title": {},
+        "subtitle": {}
+      },
+      "textLayout": {
+        "heading": {},
+        "description": {},
+        "role": {},
+        "sectionHeading": {},
+        "sectionText": {}
+      }
     },
     {
       "id": "copy-of-redbull-x-apple",
@@ -55,9 +78,33 @@ window.PORTFOLIO = {
       "gallery": [
         {
           "type": "image",
-          "src": "assets/50a3c85662b249af.avif"
+          "src": "assets/50a3c85662b249af.avif",
+          "size": "full",
+          "offsetX": 72,
+          "offsetY": 24
         }
-      ]
+      ],
+      "homeLayout": {
+        "card": {},
+        "image": {},
+        "title": {},
+        "subtitle": {}
+      },
+      "textLayout": {
+        "heading": {
+          "offsetY": 11
+        },
+        "description": {
+          "offsetY": 22
+        },
+        "role": {
+          "offsetY": 22,
+          "widthPercent": 83,
+          "offsetX": 0
+        },
+        "sectionHeading": {},
+        "sectionText": {}
+      }
     },
     {
       "id": "vison-pro-spatial",
@@ -72,36 +119,44 @@ window.PORTFOLIO = {
         {
           "type": "video",
           "src": "https://video.wixstatic.com/video/50e17d_dfde278b063244489877a7ab879c9765/480p/mp4/file.mp4",
-          "poster": "assets/356f580a8a18ae49.avif"
+          "poster": "assets/356f580a8a18ae49.avif",
+          "size": "full"
         },
         {
           "type": "video",
           "src": "https://video.wixstatic.com/video/50e17d_434d48a698a3463fadb69f6a9f1fe982/480p/mp4/file.mp4",
-          "poster": "assets/2f043346e0183611.avif"
+          "poster": "assets/2f043346e0183611.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/356f580a8a18ae49.avif"
+          "src": "assets/356f580a8a18ae49.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/2f043346e0183611.avif"
+          "src": "assets/2f043346e0183611.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/376338b3b8d24352.avif"
+          "src": "assets/376338b3b8d24352.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/649596f8ed30c83e.avif"
+          "src": "assets/649596f8ed30c83e.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/bf6819bc0c059c0f.avif"
+          "src": "assets/bf6819bc0c059c0f.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/92ad2b320fde8180.avif"
+          "src": "assets/92ad2b320fde8180.avif",
+          "size": "half"
         }
       ]
     },
@@ -147,71 +202,100 @@ window.PORTFOLIO = {
         {
           "type": "video",
           "src": "https://video.wixstatic.com/video/50e17d_c8b7b402900649eab3aa42a82860991c/720p/mp4/file.mp4",
-          "poster": "assets/ab4d536c6b8d3c3b.avif"
+          "poster": "assets/ab4d536c6b8d3c3b.avif",
+          "size": "full"
         },
         {
           "type": "video",
           "src": "https://video.wixstatic.com/video/50e17d_251e04a2a8a64b0abbfaae46515a9831/720p/mp4/file.mp4",
-          "poster": "assets/024e1d7095819384.avif"
+          "poster": "assets/024e1d7095819384.avif",
+          "size": "half"
         },
         {
           "type": "video",
           "src": "https://video.wixstatic.com/video/50e17d_eb72ef92380f486c9a0025e30c58e7f8/720p/mp4/file.mp4",
-          "poster": "assets/bb32dd79bf76e969.avif"
+          "poster": "assets/bb32dd79bf76e969.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/ab4d536c6b8d3c3b.avif"
+          "src": "assets/ab4d536c6b8d3c3b.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/024e1d7095819384.avif"
+          "src": "assets/024e1d7095819384.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/f17d5b6d512cb0cf.avif"
+          "src": "assets/f17d5b6d512cb0cf.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/f39c592a6fafe293.avif"
+          "src": "assets/f39c592a6fafe293.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/b7977c91dde0b573.avif"
+          "src": "assets/b7977c91dde0b573.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/e0fd3a0f15200b62.avif"
+          "src": "assets/e0fd3a0f15200b62.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/4283270fa3b67983.avif"
+          "src": "assets/4283270fa3b67983.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/39a7049fa0b05fa7.avif"
+          "src": "assets/39a7049fa0b05fa7.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/bb32dd79bf76e969.avif"
+          "src": "assets/bb32dd79bf76e969.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/94d309fcbb57a4e2.avif"
+          "src": "assets/94d309fcbb57a4e2.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/cfa2e97cf559efc1.avif"
+          "src": "assets/cfa2e97cf559efc1.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/ade3c206a198f09a.avif"
+          "src": "assets/ade3c206a198f09a.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/7f0ece28a2294f2a.avif"
+          "src": "assets/7f0ece28a2294f2a.avif",
+          "size": "half"
         }
-      ]
+      ],
+      "homeLayout": {
+        "card": {},
+        "image": {},
+        "title": {},
+        "subtitle": {}
+      },
+      "textLayout": {
+        "heading": {},
+        "description": {},
+        "role": {},
+        "sectionHeading": {},
+        "sectionText": {}
+      }
     },
     {
       "id": "apple",
@@ -225,11 +309,13 @@ window.PORTFOLIO = {
       "gallery": [
         {
           "type": "video",
-          "src": "https://video.wixstatic.com/video/50e17d_fed684c291ef442bad45acc33430cdb2/480p/mp4/file.mp4"
+          "src": "https://video.wixstatic.com/video/50e17d_fed684c291ef442bad45acc33430cdb2/480p/mp4/file.mp4",
+          "size": "full"
         },
         {
           "type": "image",
-          "src": "assets/7cd835206a5e76ec.avif"
+          "src": "assets/7cd835206a5e76ec.avif",
+          "size": "half"
         }
       ]
     },
@@ -246,45 +332,55 @@ window.PORTFOLIO = {
         {
           "type": "video",
           "src": "https://video.wixstatic.com/video/50e17d_4196c6a3f25b4e9186e902a83c5ed884/480p/mp4/file.mp4",
-          "poster": "assets/c04fe0b6804d9d58.avif"
+          "poster": "assets/c04fe0b6804d9d58.avif",
+          "size": "full"
         },
         {
           "type": "video",
           "src": "https://video.wixstatic.com/video/50e17d_cdcb5e01011e469782a03586f9a93070/480p/mp4/file.mp4",
-          "poster": "assets/900d5ef5172e3fcc.avif"
+          "poster": "assets/900d5ef5172e3fcc.avif",
+          "size": "half"
         },
         {
           "type": "video",
           "src": "https://video.wixstatic.com/video/50e17d_679e02bdbda94f498b5515a307bf1d03/480p/mp4/file.mp4",
-          "poster": "assets/1141eb542b904b35.avif"
+          "poster": "assets/1141eb542b904b35.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/c04fe0b6804d9d58.avif"
+          "src": "assets/c04fe0b6804d9d58.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/900d5ef5172e3fcc.avif"
+          "src": "assets/900d5ef5172e3fcc.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/90eead1e4c45d115.gif"
+          "src": "assets/90eead1e4c45d115.gif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/1818e467cb7001e0.avif"
+          "src": "assets/1818e467cb7001e0.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/87aa0212954ea605.avif"
+          "src": "assets/87aa0212954ea605.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/af1909663c4c4369.avif"
+          "src": "assets/af1909663c4c4369.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/1141eb542b904b35.avif"
+          "src": "assets/1141eb542b904b35.avif",
+          "size": "half"
         }
       ]
     },
@@ -300,7 +396,8 @@ window.PORTFOLIO = {
       "gallery": [
         {
           "type": "image",
-          "src": "assets/da4a5506afea664d.gif"
+          "src": "assets/da4a5506afea664d.gif",
+          "size": "full"
         }
       ]
     },
@@ -317,15 +414,18 @@ window.PORTFOLIO = {
         {
           "type": "video",
           "src": "https://video.wixstatic.com/video/50e17d_cb49ac1b148d42228bc095c28aec6830/720p/mp4/file.mp4",
-          "poster": "assets/e8c4758e917b24fd.avif"
+          "poster": "assets/e8c4758e917b24fd.avif",
+          "size": "full"
         },
         {
           "type": "video",
-          "src": "https://video.wixstatic.com/video/50e17d_83313e02e3094779bbab1f6d99cff057/480p/mp4/file.mp4"
+          "src": "https://video.wixstatic.com/video/50e17d_83313e02e3094779bbab1f6d99cff057/480p/mp4/file.mp4",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/e8c4758e917b24fd.avif"
+          "src": "assets/e8c4758e917b24fd.avif",
+          "size": "half"
         }
       ]
     },
@@ -341,19 +441,23 @@ window.PORTFOLIO = {
       "gallery": [
         {
           "type": "image",
-          "src": "assets/2a763fd54e1917ea.avif"
+          "src": "assets/2a763fd54e1917ea.avif",
+          "size": "full"
         },
         {
           "type": "image",
-          "src": "assets/cb3857597b7415c4.avif"
+          "src": "assets/cb3857597b7415c4.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/ad4bb0330d7df3c3.avif"
+          "src": "assets/ad4bb0330d7df3c3.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/870f9d693df6d79e.avif"
+          "src": "assets/870f9d693df6d79e.avif",
+          "size": "half"
         }
       ]
     },
@@ -370,59 +474,73 @@ window.PORTFOLIO = {
         {
           "type": "video",
           "src": "https://video.wixstatic.com/video/50e17d_ebe1fd1d884d4fb6b9966b94f9eee639/480p/mp4/file.mp4",
-          "poster": "assets/7f5f3b2efc4a2ae2.avif"
+          "poster": "assets/7f5f3b2efc4a2ae2.avif",
+          "size": "full"
         },
         {
           "type": "image",
-          "src": "assets/7f5f3b2efc4a2ae2.avif"
+          "src": "assets/7f5f3b2efc4a2ae2.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/5552a961c7fea746.avif"
+          "src": "assets/5552a961c7fea746.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/049792c00e1eb2c3.gif"
+          "src": "assets/049792c00e1eb2c3.gif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/dd6abe6eb96d4331.gif"
+          "src": "assets/dd6abe6eb96d4331.gif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/c6c4cda7a28af859.avif"
+          "src": "assets/c6c4cda7a28af859.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/6d50ebf47339e2d6.avif"
+          "src": "assets/6d50ebf47339e2d6.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/bbb5315804ad86e0.avif"
+          "src": "assets/bbb5315804ad86e0.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/85420f44d0e9828c.gif"
+          "src": "assets/85420f44d0e9828c.gif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/60b4138946138ce0.avif"
+          "src": "assets/60b4138946138ce0.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/16008ae8f1405220.gif"
+          "src": "assets/16008ae8f1405220.gif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/c9b814c55f6e2cae.avif"
+          "src": "assets/c9b814c55f6e2cae.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/2d82cc8ba271192c.avif"
+          "src": "assets/2d82cc8ba271192c.avif",
+          "size": "half"
         },
         {
           "type": "image",
-          "src": "assets/6efbafaed18af8a1.avif"
+          "src": "assets/6efbafaed18af8a1.avif",
+          "size": "half"
         }
       ]
     }
