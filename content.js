@@ -17,19 +17,27 @@ window.PORTFOLIO = {
           "size": "full",
           "widthPercent": 48,
           "offsetX": 45,
-          "offsetY": 5
+          "offsetY": 5,
+          "moveX": 17.2,
+          "moveY": -324.8
         },
         {
           "type": "video",
           "src": "https://vimeo.com/manage/videos/1255933805/b7c8e8c52b",
           "poster": "assets/5607227ef7e9ab71.avif",
-          "size": "half"
+          "size": "half",
+          "widthPercent": 39,
+          "moveX": 9.81,
+          "moveY": 1.4
         },
         {
           "type": "video",
           "src": "https://vimeo.com/manage/videos/1255933806/8d613d7282",
           "poster": "assets/b1fbae4046cded67.avif",
-          "size": "half"
+          "size": "half",
+          "widthPercent": 37,
+          "moveX": 10.12,
+          "moveY": 1
         },
         {
           "type": "image",
@@ -60,8 +68,16 @@ window.PORTFOLIO = {
       },
       "textLayout": {
         "heading": {},
-        "description": {},
-        "role": {},
+        "description": {
+          "widthPercent": 47,
+          "moveX": 0.19,
+          "moveY": 6.6
+        },
+        "role": {
+          "widthPercent": 40,
+          "moveX": 0.83,
+          "moveY": 5.9
+        },
         "sectionHeading": {},
         "sectionText": {}
       }
@@ -77,11 +93,12 @@ window.PORTFOLIO = {
       "cover": "assets/50a3c85662b249af.avif",
       "gallery": [
         {
-          "type": "image",
-          "src": "assets/50a3c85662b249af.avif",
-          "size": "full",
-          "offsetX": 72,
-          "offsetY": 24
+          "type": "video",
+          "src": "https://vimeo.com/manage/videos/1194189387/822ae4f810",
+          "size": "half",
+          "widthPercent": 58,
+          "moveX": 18.54,
+          "moveY": -180.8
         }
       ],
       "homeLayout": {
@@ -92,15 +109,21 @@ window.PORTFOLIO = {
       },
       "textLayout": {
         "heading": {
-          "offsetY": 11
+          "offsetY": 11,
+          "moveX": 28.51,
+          "moveY": 21
         },
         "description": {
-          "offsetY": 22
+          "offsetY": 22,
+          "moveX": 27.6,
+          "moveY": 415.5
         },
         "role": {
           "offsetY": 22,
           "widthPercent": 83,
-          "offsetX": 0
+          "offsetX": 0,
+          "moveX": 27.33,
+          "moveY": 394.3
         },
         "sectionHeading": {},
         "sectionText": {}
