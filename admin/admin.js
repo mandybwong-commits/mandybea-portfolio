@@ -47,6 +47,20 @@ function sizeField(item, refresh) {
   range.addEventListener('input', () => { item.widthPercent = Number(range.value); markDirty(); refresh(); });
   const slider = el('div', 'size-slider'); slider.append(range, value); wrap.append(label, select, slider); sync(); return { wrap, sync };
 }
+function layoutControls(target, title, options = {}) {
+  const details = el('details', 'layout-controls'), summary = el('summary', '', title), grid = el('div', 'layout-control-grid'); details.append(summary, grid);
+  const sample = options.text ? el('div', `text-layout-sample${options.displayFont ? ' display-font' : ''}`, options.sample || 'Sample text') : null;
+  const refreshSample = () => { if (!sample) return; sample.style.width = target.widthPercent ? `${target.widthPercent}%` : '100%'; sample.style.fontSize = target.fontSize ? `${target.fontSize}px` : ''; sample.style.textAlign = target.textAlign || ''; sample.style.marginLeft = target.position && target.position !== 'left' ? 'auto' : '0'; sample.style.marginRight = target.position && target.position !== 'right' ? 'auto' : '0'; };
+  function numberControl(label, key, min, max, unit) { const wrap = el('div', 'field'), input = el('input'), id = `field-${crypto.randomUUID()}`, l = el('label', '', label); l.htmlFor = id; input.id = id; input.type = 'number'; input.min = String(min); input.max = String(max); input.placeholder = `Default (${unit})`; input.value = target[key] ?? ''; input.addEventListener('input', () => { if (input.value === '') delete target[key]; else { const n = Number(input.value); if (!Number.isFinite(n) || n < min || n > max) return; target[key] = n; } markDirty(); refreshSample(); if (options.onChange) options.onChange(); }); input.addEventListener('change', () => { if (input.value !== '') { const n = Number(input.value); if (!Number.isFinite(n)) return; target[key] = Math.max(min, Math.min(max, n)); input.value = String(target[key]); markDirty(); refreshSample(); if (options.onChange) options.onChange(); } }); wrap.append(l, input); grid.append(wrap); }
+  function choice(label, key, choices, changed) { const wrap = el('div', 'field'), select = el('select'), id = `field-${crypto.randomUUID()}`, l = el('label', '', label); l.htmlFor = id; select.id = id; for (const [value, text] of choices) { const option = el('option', '', text); option.value = value; select.append(option); } select.value = target[key] || ''; select.addEventListener('change', () => { if (select.value) target[key] = select.value; else delete target[key]; markDirty(); refreshSample(); if (changed) changed(); }); wrap.append(l, select); grid.append(wrap); }
+  if (options.width !== false) numberControl('Width (%)', 'widthPercent', 20, 100, '%');
+  if (options.text) numberControl('Text size (px)', 'fontSize', 10, 120, 'px');
+  if (options.text) choice('Text alignment', 'textAlign', [['','Default'],['left','Left'],['center','Center'],['right','Right']]);
+  choice(options.positionLabel || 'Position', 'position', [['','Default'],['left','Left'],['center','Center'],['right','Right']], options.onPosition);
+  numberControl('Space below (px)', 'spacing', 0, 200, 'px');
+  if (sample) { const preview = el('div', 'text-layout-preview'); preview.append(sample); details.append(el('p', 'hint', 'Text preview'), preview); refreshSample(); }
+  return details;
+}
 function move(list, from, to) { if (to < 0 || to >= list.length || from === to) return; const [item] = list.splice(from, 1); list.splice(to, 0, item); }
 function arrows(list, index, onMove, name) { const box = el('div', 'arrows'); box.append(button('↑', () => onMove(index, index - 1), '', `Move ${name} up`), button('↓', () => onMove(index, index + 1), '', `Move ${name} down`)); return box; }
 function enableDrag(node, type, index, onMove) { node.draggable = true; node.addEventListener('dragstart', (event) => { drag = { type, index }; node.classList.add('dragging'); event.dataTransfer.effectAllowed = 'move'; event.dataTransfer.setData('text/plain', String(index)); }); node.addEventListener('dragend', () => { drag = null; node.classList.remove('dragging'); }); node.addEventListener('dragover', (event) => { if (drag?.type === type) event.preventDefault(); }); node.addEventListener('drop', (event) => { event.preventDefault(); if (drag?.type === type) onMove(drag.index, index); drag = null; }); }
@@ -69,13 +83,19 @@ function renderEditor() {
   fields.append(field('Project title', p.title, value => p.title = value, { updateList: true }), field('Subtitle on the main page', p.sub, value => p.sub = value), field('Project page heading', p.heading, value => p.heading = value, { full: true, multiline: true }), field('Project description', p.description, value => p.description = value, { full: true, multiline: true }), field('Role', p.role, value => p.role = value, { full: true }));
   const cover = el('div', 'field full'), coverLabel = el('label', '', 'Cover image'); cover.append(coverLabel); const image = el('img', 'cover-preview'); image.alt = 'Current cover'; if (previewUrl(p.cover)) image.src = previewUrl(p.cover); cover.append(image, filePicker('Choose a new cover', value => p.cover = value), el('p', 'hint', 'JPEG, PNG, GIF, WebP, or AVIF; up to 10 MB.'));
   fields.append(cover); panel.append(fields);
+  p.homeLayout ||= {}; const home = p.homeLayout;
+  const homeTitle = el('div', 'section-title'); homeTitle.append(el('h3', '', 'Main page layout')); panel.append(homeTitle, el('p', 'hint', 'Adjust this project’s card, cover, title and subtitle. Leave a setting blank or set to Default to keep the current look.'));
+  for (const [key, title, options] of [['card', 'Project card', {}], ['image', 'Cover image', {}], ['title', 'Project title', { text: true, displayFont: true, sample: p.title }], ['subtitle', 'Project subtitle', { text: true, displayFont: true, sample: p.sub }]]) { home[key] ||= {}; panel.append(layoutControls(home[key], title, options)); }
+  p.textLayout ||= {}; const texts = p.textLayout;
+  const textTitle = el('div', 'section-title'); textTitle.append(el('h3', '', 'Project page text layout')); panel.append(textTitle, el('p', 'hint', 'Set text size, alignment, width and spacing. Section heading and text settings apply to all text sections in this project.'));
+  for (const [key, title, sample] of [['heading','Page heading',p.heading],['description','Description',p.description],['role','Role',p.role],['sectionHeading','Section headings',p.sections[0]?.[0]],['sectionText','Section text',p.sections[0]?.[1]]]) { texts[key] ||= {}; panel.append(layoutControls(texts[key], title, { text: true, displayFont: key === 'heading' || key === 'sectionHeading', sample })); }
   const sectionsTitle = el('div', 'section-title'); sectionsTitle.append(el('h3', '', 'Text sections'), button('Add text section', () => { p.sections.push(['', '']); markDirty(); render(); })); panel.append(sectionsTitle, el('p', 'hint', 'Optional headings and text shown before the project media.'));
   p.sections.forEach((pair, i) => { const box = el('div', 'copy-section'), top = el('div', 'item-top'); top.append(el('strong', '', `Section ${i + 1}`), button('Remove', () => { p.sections.splice(i, 1); markDirty(); render(); }, 'remove')); const t = field('Heading', pair[0], value => pair[0] = value); const d = field('Text', pair[1], value => pair[1] = value, { multiline: true }); box.append(top, t, d); panel.append(box); });
   const galleryTitle = el('div', 'section-title'); galleryTitle.append(el('h3', '', 'Project media'), button('Add video link', () => { p.gallery.push({ type: 'video', src: '', size: p.gallery.length ? 'half' : 'full' }); markDirty(); render(); })); panel.append(galleryTitle, el('p', 'hint', 'Drag the handle on a preview to resize it. Use the arrows below to rearrange media. On phones, media fills the screen width.'));
   panel.append(filePicker('Add an image', value => p.gallery.push({ type: 'image', src: value, size: p.gallery.length ? 'half' : 'full' })));
   const preview = el('div', 'layout-preview'); preview.setAttribute('aria-label', 'Project media layout preview');
   const previews = [], sizeControls = [];
-  const refreshSizes = () => { previews.forEach(({ tile, text }, i) => { const width = mediaWidth(p.gallery[i]); tile.style.width = `calc(${width}% - ${12 * (1 - width / 100)}px)`; text.textContent = `${Math.round(width)}%`; }); sizeControls.forEach(control => control.sync()); };
+  const refreshSizes = () => { previews.forEach(({ tile, text }, i) => { const item = p.gallery[i], width = mediaWidth(item); tile.style.width = `calc(${width}% - ${12 * (1 - width / 100)}px)`; const target = tile.parentElement?.classList.contains('preview-position-row') ? tile.parentElement : tile; target.style.marginBottom = Number.isFinite(item.spacing) ? `${item.spacing}px` : ''; text.textContent = `${Math.round(width)}%`; }); sizeControls.forEach(control => control.sync()); };
   p.gallery.forEach((item, i) => {
     const tile = el('div', 'layout-tile'), visual = el('div', 'layout-visual'), caption = el('div', 'layout-caption');
     const src = item.type === 'image' ? item.src : item.poster;
@@ -89,8 +109,11 @@ function renderEditor() {
       handle.addEventListener('pointermove', resize); handle.addEventListener('pointerup', finish); handle.addEventListener('pointercancel', finish);
     });
     handle.addEventListener('keydown', event => { if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return; event.preventDefault(); item.widthPercent = Math.max(20, Math.min(100, Math.round(mediaWidth(item)) + (event.key === 'ArrowLeft' ? -1 : 1))); markDirty(); refreshSizes(); });
-    caption.append(el('span', '', item.label || `${item.type === 'video' ? 'Video' : 'Image'} ${i + 1}`), text); tile.append(visual, caption, handle); preview.append(tile); previews.push({ tile, text });
+    caption.append(el('span', '', item.label || `${item.type === 'video' ? 'Video' : 'Image'} ${i + 1}`), text); tile.append(visual, caption, handle);
+    previews.push({ tile, text });
   });
+  const refreshPositions = () => { preview.replaceChildren(); previews.forEach(({ tile }, i) => { const position = p.gallery[i].position; tile.style.marginBottom = ''; if (['left','center','right'].includes(position)) { const row = el('div', 'preview-position-row'); row.style.justifyContent = ({ left: 'flex-start', center: 'center', right: 'flex-end' })[position]; row.append(tile); preview.append(row); } else preview.append(tile); }); refreshSizes(); };
+  refreshPositions();
   if (p.gallery.length) panel.append(el('h4', 'preview-heading', 'Layout preview'), preview);
   p.gallery.forEach((item, i) => {
     const box = el('div', 'gallery-item'), top = el('div', 'item-top'), grip = el('span', 'grip', '⠿'); grip.setAttribute('aria-hidden', 'true');
@@ -98,7 +121,7 @@ function renderEditor() {
     top.append(grip, el('strong', '', item.label || `${item.type === 'video' ? 'Video' : 'Image'} ${i + 1}`), arrows(p.gallery, i, reorder, `media ${i + 1}`), button('Remove', () => { p.gallery.splice(i, 1); markDirty(); render(); }, 'remove'));
     const grid = el('div', 'item-grid'), thumb = el('div');
     if (item.type === 'image' || item.poster) { const img = el('img', 'item-preview'); img.alt = ''; const src = item.type === 'image' ? item.src : item.poster; if (previewUrl(src)) img.src = previewUrl(src); thumb.append(img); } else { thumb.append(el('div', 'item-preview', '▶ Video')); }
-    const info = el('div'), sizeControl = sizeField(item, refreshSizes); sizeControls.push(sizeControl); info.append(field('Label for the editor (optional)', item.label, value => item.label = value), sizeControl.wrap); if (item.type === 'video') info.append(field('Vimeo or direct video URL', item.src, value => item.src = value, { placeholder: 'https://vimeo.com/123456789' })); else info.append(filePicker('Replace image', value => item.src = value));
+    const info = el('div'), sizeControl = sizeField(item, refreshSizes); sizeControls.push(sizeControl); info.append(field('Label for the editor (optional)', item.label, value => item.label = value), sizeControl.wrap, layoutControls(item, 'Position and spacing', { width: false, onPosition: refreshPositions, onChange: refreshSizes })); if (item.type === 'video') info.append(field('Vimeo or direct video URL', item.src, value => item.src = value, { placeholder: 'https://vimeo.com/123456789' })); else info.append(filePicker('Replace image', value => item.src = value));
     grid.append(thumb, info); box.append(top, grid); enableDrag(box, 'media', i, reorder); panel.append(box);
   });
   refreshSizes();
