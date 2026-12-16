@@ -35,7 +35,18 @@ function stageFile(file, callback) {
 function filePicker(label, callback) { const wrap = el('label', 'file-label', label); const input = el('input'); input.type = 'file'; input.accept = 'image/jpeg,image/png,image/gif,image/webp,image/avif'; input.addEventListener('change', () => stageFile(input.files[0], callback)); wrap.append(input); return wrap; }
 function button(text, action, className = '', label = '') { const b = el('button', className, text); b.type = 'button'; if (label) b.setAttribute('aria-label', label); b.addEventListener('click', action); return b; }
 function field(label, value, callback, options = {}) { const wrap = el('div', `field${options.full ? ' full' : ''}`); const input = el(options.multiline ? 'textarea' : 'input'); const id = `field-${crypto.randomUUID()}`; input.id = id; input.value = value || ''; if (options.placeholder) input.placeholder = options.placeholder; const l = el('label', '', label); l.htmlFor = id; input.addEventListener('input', () => { callback(input.value); markDirty(); if (options.updateList) renderList(); }); wrap.append(l, input); return wrap; }
-function sizeField(item) { const wrap = el('div', 'field'); const select = el('select'); select.id = `field-${crypto.randomUUID()}`; const label = el('label', '', 'Display width'); label.htmlFor = select.id; for (const [value, text] of [['full', 'Full width'], ['half', 'Half width'], ['third', 'One-third width']]) { const option = el('option', '', text); option.value = value; select.append(option); } select.value = item.size; select.addEventListener('change', () => { item.size = select.value; markDirty(); }); wrap.append(label, select); return wrap; }
+function mediaWidth(item) { return Number.isFinite(item.widthPercent) && item.widthPercent >= 20 && item.widthPercent <= 100 ? item.widthPercent : ({ full: 100, half: 50, third: 100 / 3 }[item.size] || 50); }
+function sizeField(item, refresh) {
+  const wrap = el('div', 'field size-field'), select = el('select'); select.id = `field-${crypto.randomUUID()}`;
+  const label = el('label', '', 'Display width'); label.htmlFor = select.id;
+  for (const [value, text] of [['full', 'Full width'], ['half', 'Half width'], ['third', 'One-third width'], ['custom', 'Custom width']]) { const option = el('option', '', text); option.value = value; select.append(option); }
+  const range = el('input', 'size-range'); range.type = 'range'; range.min = '20'; range.max = '100'; range.step = '1'; range.setAttribute('aria-label', 'Adjust width');
+  const value = el('span', 'size-value');
+  const sync = () => { select.value = Number.isFinite(item.widthPercent) ? 'custom' : item.size; range.value = String(Math.round(mediaWidth(item))); value.textContent = `${Math.round(mediaWidth(item))}%`; };
+  select.addEventListener('change', () => { if (select.value === 'custom') item.widthPercent = Math.round(mediaWidth(item)); else { item.size = select.value; delete item.widthPercent; } markDirty(); refresh(); });
+  range.addEventListener('input', () => { item.widthPercent = Number(range.value); markDirty(); refresh(); });
+  const slider = el('div', 'size-slider'); slider.append(range, value); wrap.append(label, select, slider); sync(); return { wrap, sync };
+}
 function move(list, from, to) { if (to < 0 || to >= list.length || from === to) return; const [item] = list.splice(from, 1); list.splice(to, 0, item); }
 function arrows(list, index, onMove, name) { const box = el('div', 'arrows'); box.append(button('↑', () => onMove(index, index - 1), '', `Move ${name} up`), button('↓', () => onMove(index, index + 1), '', `Move ${name} down`)); return box; }
 function enableDrag(node, type, index, onMove) { node.draggable = true; node.addEventListener('dragstart', (event) => { drag = { type, index }; node.classList.add('dragging'); event.dataTransfer.effectAllowed = 'move'; event.dataTransfer.setData('text/plain', String(index)); }); node.addEventListener('dragend', () => { drag = null; node.classList.remove('dragging'); }); node.addEventListener('dragover', (event) => { if (drag?.type === type) event.preventDefault(); }); node.addEventListener('drop', (event) => { event.preventDefault(); if (drag?.type === type) onMove(drag.index, index); drag = null; }); }
@@ -60,17 +71,37 @@ function renderEditor() {
   fields.append(cover); panel.append(fields);
   const sectionsTitle = el('div', 'section-title'); sectionsTitle.append(el('h3', '', 'Text sections'), button('Add text section', () => { p.sections.push(['', '']); markDirty(); render(); })); panel.append(sectionsTitle, el('p', 'hint', 'Optional headings and text shown before the project media.'));
   p.sections.forEach((pair, i) => { const box = el('div', 'copy-section'), top = el('div', 'item-top'); top.append(el('strong', '', `Section ${i + 1}`), button('Remove', () => { p.sections.splice(i, 1); markDirty(); render(); }, 'remove')); const t = field('Heading', pair[0], value => pair[0] = value); const d = field('Text', pair[1], value => pair[1] = value, { multiline: true }); box.append(top, t, d); panel.append(box); });
-  const galleryTitle = el('div', 'section-title'); galleryTitle.append(el('h3', '', 'Project media'), button('Add video link', () => { p.gallery.push({ type: 'video', src: '', size: p.gallery.length ? 'half' : 'full' }); markDirty(); render(); })); panel.append(galleryTitle, el('p', 'hint', 'Reorder media and choose a display width. On phones, media fills the screen width.'));
+  const galleryTitle = el('div', 'section-title'); galleryTitle.append(el('h3', '', 'Project media'), button('Add video link', () => { p.gallery.push({ type: 'video', src: '', size: p.gallery.length ? 'half' : 'full' }); markDirty(); render(); })); panel.append(galleryTitle, el('p', 'hint', 'Drag the handle on a preview to resize it. Use the arrows below to rearrange media. On phones, media fills the screen width.'));
   panel.append(filePicker('Add an image', value => p.gallery.push({ type: 'image', src: value, size: p.gallery.length ? 'half' : 'full' })));
+  const preview = el('div', 'layout-preview'); preview.setAttribute('aria-label', 'Project media layout preview');
+  const previews = [], sizeControls = [];
+  const refreshSizes = () => { previews.forEach(({ tile, text }, i) => { const width = mediaWidth(p.gallery[i]); tile.style.width = `calc(${width}% - ${12 * (1 - width / 100)}px)`; text.textContent = `${Math.round(width)}%`; }); sizeControls.forEach(control => control.sync()); };
+  p.gallery.forEach((item, i) => {
+    const tile = el('div', 'layout-tile'), visual = el('div', 'layout-visual'), caption = el('div', 'layout-caption');
+    const src = item.type === 'image' ? item.src : item.poster;
+    if (previewUrl(src)) { const img = el('img'); img.alt = ''; img.src = previewUrl(src); visual.append(img); }
+    else visual.append(el('span', '', item.type === 'video' ? '▶ Video' : 'Image'));
+    const text = el('span'), handle = button('↔', () => {}, 'resize-handle', `Resize media ${i + 1}`);
+    handle.title = 'Drag left or right to resize';
+    handle.addEventListener('pointerdown', event => { if (event.button !== 0) return; event.preventDefault(); event.stopPropagation(); const startX = event.clientX, startWidth = mediaWidth(item), available = preview.getBoundingClientRect().width + 12; handle.setPointerCapture(event.pointerId);
+      const resize = moveEvent => { item.widthPercent = Math.max(20, Math.min(100, Math.round(startWidth + (moveEvent.clientX - startX) / available * 100))); markDirty(); refreshSizes(); };
+      const finish = () => { handle.removeEventListener('pointermove', resize); handle.removeEventListener('pointerup', finish); handle.removeEventListener('pointercancel', finish); };
+      handle.addEventListener('pointermove', resize); handle.addEventListener('pointerup', finish); handle.addEventListener('pointercancel', finish);
+    });
+    handle.addEventListener('keydown', event => { if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return; event.preventDefault(); item.widthPercent = Math.max(20, Math.min(100, Math.round(mediaWidth(item)) + (event.key === 'ArrowLeft' ? -1 : 1))); markDirty(); refreshSizes(); });
+    caption.append(el('span', '', item.label || `${item.type === 'video' ? 'Video' : 'Image'} ${i + 1}`), text); tile.append(visual, caption, handle); preview.append(tile); previews.push({ tile, text });
+  });
+  if (p.gallery.length) panel.append(el('h4', 'preview-heading', 'Layout preview'), preview);
   p.gallery.forEach((item, i) => {
     const box = el('div', 'gallery-item'), top = el('div', 'item-top'), grip = el('span', 'grip', '⠿'); grip.setAttribute('aria-hidden', 'true');
     const reorder = (from, to) => { if (to < 0 || to >= p.gallery.length) return; move(p.gallery, from, to); markDirty(); render(); };
     top.append(grip, el('strong', '', item.label || `${item.type === 'video' ? 'Video' : 'Image'} ${i + 1}`), arrows(p.gallery, i, reorder, `media ${i + 1}`), button('Remove', () => { p.gallery.splice(i, 1); markDirty(); render(); }, 'remove'));
     const grid = el('div', 'item-grid'), thumb = el('div');
     if (item.type === 'image' || item.poster) { const img = el('img', 'item-preview'); img.alt = ''; const src = item.type === 'image' ? item.src : item.poster; if (previewUrl(src)) img.src = previewUrl(src); thumb.append(img); } else { thumb.append(el('div', 'item-preview', '▶ Video')); }
-    const info = el('div'); info.append(field('Label for the editor (optional)', item.label, value => item.label = value), sizeField(item)); if (item.type === 'video') info.append(field('Vimeo or direct video URL', item.src, value => item.src = value, { placeholder: 'https://vimeo.com/123456789' })); else info.append(filePicker('Replace image', value => item.src = value));
+    const info = el('div'), sizeControl = sizeField(item, refreshSizes); sizeControls.push(sizeControl); info.append(field('Label for the editor (optional)', item.label, value => item.label = value), sizeControl.wrap); if (item.type === 'video') info.append(field('Vimeo or direct video URL', item.src, value => item.src = value, { placeholder: 'https://vimeo.com/123456789' })); else info.append(filePicker('Replace image', value => item.src = value));
     grid.append(thumb, info); box.append(top, grid); enableDrag(box, 'media', i, reorder); panel.append(box);
   });
+  refreshSizes();
 }
 function render() { renderList(); renderEditor(); }
 
