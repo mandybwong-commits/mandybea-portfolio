@@ -22,8 +22,9 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 .header nav { display: flex; gap: 2.5rem; }
 .header nav a:hover, footer a:hover { text-decoration: underline; }
 main { max-width: 1300px; margin: auto; padding: 50px 6% 120px; }
-.grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4%; row-gap: 70px; }
-.card { display: block; text-align: center; font-family: 'Unbounded', sans-serif; font-size: 20px; font-weight: 300; line-height: 1.2; }
+.grid { display: flex; flex-wrap: wrap; column-gap: 4%; row-gap: 70px; align-items: flex-start; }
+.card { display: block; width: 48%; text-align: center; font-family: 'Unbounded', sans-serif; font-size: 20px; font-weight: 300; line-height: 1.2; }
+.card-title { display: block; }
 .card img { width: 100%; aspect-ratio: 1.65; object-fit: cover; display: block; margin-bottom: 17px; transition: opacity .2s; }
 .card:hover img { opacity: .8; }
 .card small { display: block; font: inherit; margin-top: 5px; }
@@ -39,6 +40,7 @@ main { max-width: 1300px; margin: auto; padding: 50px 6% 120px; }
 .gallery .media-half { width: calc((100% - 20px) / 2); }
 .gallery .media-third { width: calc((100% - 40px) / 3); }
 .gallery .media-custom { width: calc(var(--media-width) - var(--media-gap)); }
+.position-row { width: 100%; display: flex; align-items: flex-start; }
 .back { display: inline-block; margin-top: 70px; text-decoration: underline; }
 .about { max-width: 800px; font-size: 14px; font-weight: 600; line-height: 1.4; }
 .socials { display: flex; gap: 24px; font-size: 14px; margin-top: 50px; text-decoration: underline; }
@@ -50,8 +52,8 @@ footer { padding: 40px 6%; border-top: 1px solid #bcbeb9; display: flex; justify
 }
 @media(max-width: 650px) {
   main { padding-top: 50px; }
-  .grid { grid-template-columns: 1fr; row-gap: 45px; }
-  .gallery > * { width: 100% !important; }
+  .grid { row-gap: 45px; }
+  .grid .card, .gallery > *, .gallery .position-row > * { width: 100% !important; }
   .project h1 { margin-bottom: 35px; }
   footer { gap: 1rem; }
 }
