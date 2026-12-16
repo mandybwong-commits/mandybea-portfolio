@@ -37,12 +37,14 @@ if (param === 'about') {
   for (const [i, item] of (p.gallery || []).entries()) {
     const size = ['full', 'half', 'third'].includes(item.size) ? item.size : i === 0 ? 'full' : 'half';
     const cls = `media-${size}`;
+    const customWidth = Number(item.widthPercent);
+    const setCustomWidth = node => { if (Number.isFinite(customWidth) && customWidth >= 20 && customWidth <= 100) { node.classList.add('media-custom'); node.style.setProperty('--media-width', `${customWidth}%`); node.style.setProperty('--media-gap', `${20 * (1 - customWidth / 100)}px`); } };
     if (item.type === 'video') {
       const vimeo = vimeoPlayerUrl(item.src);
-      if (vimeo) { const frame = element('iframe', cls); frame.src = vimeo; frame.title = item.label || `${p.title} video ${i + 1}`; frame.loading = 'lazy'; frame.allow = 'autoplay; fullscreen; picture-in-picture'; frame.allowFullscreen = true; gallery.append(frame); }
-      else { const video = element('video', cls); video.controls = true; video.playsInline = true; video.preload = 'metadata'; if (item.poster) video.poster = item.poster; video.src = item.src; gallery.append(video); }
+      if (vimeo) { const frame = element('iframe', cls); setCustomWidth(frame); frame.src = vimeo; frame.title = item.label || `${p.title} video ${i + 1}`; frame.loading = 'lazy'; frame.allow = 'autoplay; fullscreen; picture-in-picture'; frame.allowFullscreen = true; gallery.append(frame); }
+      else { const video = element('video', cls); setCustomWidth(video); video.controls = true; video.playsInline = true; video.preload = 'metadata'; if (item.poster) video.poster = item.poster; video.src = item.src; gallery.append(video); }
     }
-    else if (item.type === 'image') { const img = element('img', cls); img.src = item.src; img.alt = item.alt || ''; img.loading = 'lazy'; gallery.append(img); }
+    else if (item.type === 'image') { const img = element('img', cls); setCustomWidth(img); img.src = item.src; img.alt = item.alt || ''; img.loading = 'lazy'; gallery.append(img); }
   }
   section.append(gallery); const back = element('a', 'back', 'Back to work'); back.href = './'; section.append(back); app.append(section);
 } else {
