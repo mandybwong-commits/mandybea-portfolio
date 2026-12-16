@@ -3,6 +3,13 @@ const app = document.querySelector('#app');
 const element = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 const param = new URLSearchParams(location.search).get('page');
 const bounded = (value, min, max) => typeof value === 'number' && Number.isFinite(value) && value >= min && value <= max;
+function applyMove(node, options = {}) {
+  if (bounded(options.moveX, -100, 100) || bounded(options.moveY, -1000, 1000)) {
+    node.style.position = 'relative';
+    if (bounded(options.moveX, -100, 100)) node.style.left = `${options.moveX}%`;
+    if (bounded(options.moveY, -1000, 1000)) node.style.top = `${options.moveY}px`;
+  }
+}
 function applyBlock(node, options = {}, defaults = {}) {
   if (bounded(options.widthPercent, 20, 100)) node.style.width = `${options.widthPercent}%`;
   if (bounded(options.fontSize, 10, 120)) node.style.fontSize = `min(${options.fontSize}px, 10vw)`;
@@ -14,6 +21,7 @@ function applyBlock(node, options = {}, defaults = {}) {
   if (bounded(options.offsetX, 0, 100)) { const width = bounded(options.widthPercent, 20, 100) ? options.widthPercent : 100; node.style.marginLeft = `${(100 - width) * options.offsetX / 100}%`; node.style.marginRight = '0'; }
   if (bounded(options.offsetY, -150, 200)) { const base = node.classList.contains('role') ? '25px' : node.tagName === 'H2' ? '2em' : '0px'; node.style.marginTop = `calc(${base} + ${options.offsetY}px)`; }
   if (bounded(options.spacing, 0, 200)) node.style.marginBottom = `${options.spacing}px`;
+  applyMove(node, options);
 }
 function appendPositioned(container, node, options = {}, kind = 'media') {
   let target = node;
@@ -24,6 +32,7 @@ function appendPositioned(container, node, options = {}, kind = 'media') {
   }
   if (bounded(options.offsetY, -150, 200)) target.style.marginTop = `${options.offsetY}px`;
   if (bounded(options.spacing, 0, 200)) target.style.marginBottom = `${options.spacing}px`;
+  applyMove(node, options);
   container.append(target);
 }
 function vimeoPlayerUrl(src) {
