@@ -31,6 +31,9 @@ main { max-width: 1300px; margin: auto; padding: 50px 6% 120px; }
 .project { max-width: 1100px; margin: auto; }
 .project h1 { font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: clamp(2.5rem, 6vw, 60px); letter-spacing: normal; line-height: 1; white-space: pre-line; margin: 0 0 55px; }
 .intro { max-width: 720px; font-size: 14px; font-weight: 600; line-height: 1.4; margin-bottom: 60px; white-space: pre-line; }
+.intro.intro-wide { max-width: none; }
+.intro-text-area { max-width: 720px; display: flow-root; }
+.intro-text-area.page-centered { margin-left: auto; margin-right: auto; }
 .intro h2 { font-family: 'Unbounded', sans-serif; font-size: clamp(1.5rem, 4vw, 40px); font-weight: 700; line-height: 1.1; margin: 2em 0 .5em; }
 .role { font-size: 14px; margin-top: 25px; }
 .gallery { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
@@ -55,7 +58,7 @@ footer { padding: 40px 6%; border-top: 1px solid #bcbeb9; display: flex; justify
   .grid { row-gap: 45px; }
   .grid .card, .gallery > *, .gallery .position-row > * { width: 100% !important; }
   .grid .position-row > .card, .gallery .position-row > * { margin-left: 0 !important; margin-right: 0 !important; }
-  .grid .card, .gallery > *, .gallery .position-row > *, .project h1, .intro > div, .intro .role, .intro section h2, .intro section p, .card-title, .card small, .card img { left: 0 !important; top: 0 !important; }
+  .grid .card, .gallery > *, .gallery .position-row > *, .project h1, .intro > div, .intro-text-area > div, .intro .role, .intro section h2, .intro section p, .card-title, .card small, .card img { left: 0 !important; top: 0 !important; }
   .project h1 { margin-bottom: 35px; }
   footer { gap: 1rem; }
 }

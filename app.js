@@ -18,6 +18,7 @@ function applyBlock(node, options = {}, defaults = {}) {
     node.style.marginLeft = options.position === 'left' ? '0' : 'auto';
     node.style.marginRight = options.position === 'right' ? '0' : 'auto';
   }
+  if (options.pageCenter === true) { node.style.marginLeft = 'auto'; node.style.marginRight = 'auto'; }
   if (bounded(options.offsetX, 0, 100)) { const width = bounded(options.widthPercent, 20, 100) ? options.widthPercent : 100; node.style.marginLeft = `${(100 - width) * options.offsetX / 100}%`; node.style.marginRight = '0'; }
   if (bounded(options.offsetY, -150, 200)) { const base = node.classList.contains('role') ? '25px' : node.tagName === 'H2' ? '2em' : '0px'; node.style.marginTop = `calc(${base} + ${options.offsetY}px)`; }
   if (bounded(options.spacing, 0, 200)) node.style.marginBottom = `${options.spacing}px`;
@@ -64,9 +65,11 @@ if (param === 'about') {
   document.title = `${p.title} — Mandy Wong`;
   const textLayout = p.textLayout || {};
   const section = element('article', 'project'), heading = element('h1', '', p.heading); applyBlock(heading, textLayout.heading); section.append(heading);
-  const intro = element('div', 'intro'), description = element('div', '', p.description); applyBlock(description, textLayout.description); intro.append(description);
-  if (p.role) { const role = element('p', 'role', `Role: ${p.role}`); applyBlock(role, textLayout.role); intro.append(role); } section.append(intro);
-  if (p.sections?.length) { const details = element('div', 'intro'); for (const [title, copy] of p.sections) { const group = element('section'), subheading = element('h2', '', title); applyBlock(subheading, textLayout.sectionHeading); group.append(subheading); if (copy) { const body = element('p', '', copy); applyBlock(body, textLayout.sectionText); group.append(body); } details.append(group); } section.append(details); }
+  const intro = element('div', 'intro'), description = element('div', '', p.description), wideIntro = textLayout.description?.pageCenter === true || textLayout.role?.pageCenter === true;
+  const textArea = (node, layout, wide) => { if (!wide) return node; const wrap = element('div', 'intro-text-area'); if (layout?.pageCenter === true) wrap.classList.add('page-centered'); wrap.append(node); return wrap; };
+  if (wideIntro) intro.classList.add('intro-wide'); applyBlock(description, textLayout.description); intro.append(textArea(description, textLayout.description, wideIntro));
+  if (p.role) { const role = element('p', 'role', `Role: ${p.role}`); applyBlock(role, textLayout.role); intro.append(textArea(role, textLayout.role, wideIntro)); } section.append(intro);
+  if (p.sections?.length) { const details = element('div', 'intro'), wideSections = textLayout.sectionHeading?.pageCenter === true || textLayout.sectionText?.pageCenter === true; if (wideSections) details.classList.add('intro-wide'); for (const [title, copy] of p.sections) { const group = element('section'), subheading = element('h2', '', title); applyBlock(subheading, textLayout.sectionHeading); group.append(textArea(subheading, textLayout.sectionHeading, wideSections)); if (copy) { const body = element('p', '', copy); applyBlock(body, textLayout.sectionText); group.append(textArea(body, textLayout.sectionText, wideSections)); } details.append(group); } section.append(details); }
   const gallery = element('div', 'gallery');
   for (const [i, item] of (p.gallery || []).entries()) {
     const size = ['full', 'half', 'third'].includes(item.size) ? item.size : i === 0 ? 'full' : 'half';
